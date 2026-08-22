@@ -74,6 +74,19 @@
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
+  /* Touch layouts get touch wording for the carousel. */
+  (function setLede() {
+    const lede = document.querySelector('#projects .section-lede');
+    if (!lede) return;
+    const apply = () => {
+      lede.textContent = (window.innerWidth <= 900)
+        ? 'Swipe the rail left or right, or use the arrows below. The centre project is the live one.'
+        : 'Move the cursor left or right to travel the rail, drag it, or use the arrow keys. The centre project is the live one.';
+    };
+    apply();
+    window.addEventListener('resize', apply);
+  })();
+
   /* ================= carousel physics (ported from DCLogic) ================= */
   const viewport = $('carouselViewport');
   const focusThumb = $('focusThumb');
@@ -83,6 +96,11 @@
   const focusLive = $('focusLive');
 
   const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Below this width the CSS switches to a stacked vertical layout, so the JS
+     must stop writing the desktop-only inline transforms and flex sizes. */
+  const MOBILE_MAX = 900;
+  const isMobile = () => window.innerWidth <= MOBILE_MAX;
 
   let offset = 0, vel = 0, target = null, cardW = 360, gap = 86;
   let mx = 0, my = 0, cx = 0, cy = 0;
@@ -151,27 +169,33 @@
     }
     if (best !== focus) { focus = best; syncFocusUI(); }
 
-    /* hero + skills parallax */
-    if (reduced) { cx = 0; cy = 0; } else {
+    /* hero + skills parallax — pointer parallax is desktop-only; on touch
+       layouts the elements stay exactly where the CSS puts them. */
+    const mob = isMobile();
+    if (reduced || mob) { cx = 0; cy = 0; } else {
       cx += (mx - cx) * 0.06;
       cy += (my - cy) * 0.06;
     }
-    const y = reduced ? 0 : (window.scrollY || 0);
+    const y = (reduced || mob) ? 0 : (window.scrollY || 0);
     const nameEl = $('heroName'), tagEl = $('heroTagline'), portraitEl = $('heroPortrait'), glowEl = $('heroGlow');
     const nameT = 'translate(-50%,-50%) translate(' + (cx * -46).toFixed(1) + 'px,' + (y * 0.22 + cy * -18).toFixed(1) + 'px)';
     if (nameEl) nameEl.style.transform = nameT;
     if (nameEl && tagEl) {
       tagEl.style.width = nameEl.offsetWidth + 'px';
-      tagEl.style.transform = 'translate(-50%,-50%) translate(' + (cx * -46).toFixed(1) + 'px,' + (y * 0.22 + cy * -18 + nameEl.offsetHeight * 0.34 + 20).toFixed(1) + 'px)';
+      tagEl.style.transform = 'translate(-50%,-50%) translate(' + (cx * -46).toFixed(1) + 'px,' + (y * 0.22 + cy * -18 + nameEl.offsetHeight * 0.34 + (mob ? 12 : 20)).toFixed(1) + 'px)';
     }
     if (portraitEl) portraitEl.style.transform = 'translateX(-50%) translate(' + (cx * 20).toFixed(1) + 'px,' + (y * 0.06 + cy * 10).toFixed(1) + 'px)';
     if (glowEl) glowEl.style.transform = 'translate(-50%,-50%) translate(' + (cx * 34).toFixed(1) + 'px,' + (cy * 24).toFixed(1) + 'px)';
 
     const skillsPortrait = $('skillsPortrait');
     if (skillsPortrait) {
-      const r = skillsPortrait.getBoundingClientRect();
-      const prog = (window.innerHeight / 2 - (r.top + r.height / 2)) / window.innerHeight;
-      skillsPortrait.style.transform = 'translateX(-50%) translateY(' + (reduced ? 0 : prog * 34).toFixed(1) + 'px)';
+      if (mob) {
+        skillsPortrait.style.transform = '';
+      } else {
+        const r = skillsPortrait.getBoundingClientRect();
+        const prog = (window.innerHeight / 2 - (r.top + r.height / 2)) / window.innerHeight;
+        skillsPortrait.style.transform = 'translateX(-50%) translateY(' + (reduced ? 0 : prog * 34).toFixed(1) + 'px)';
+      }
     }
 
     requestAnimationFrame(tick);
@@ -258,7 +282,21 @@
 
   /* ================= experience hover-expand row ================= */
   const expCards = Array.from(expRow.children);
+
+  /* On mobile every card is stacked and fully open (CSS), so all inline
+     sizing written by the desktop hover behaviour must be cleared. */
+  function clearExpand() {
+    expCards.forEach((el) => {
+      el.style.flex = '';
+      el.style.borderColor = '';
+      el.style.boxShadow = '';
+      const b = el.querySelector('.bullets');
+      if (b) { b.style.maxHeight = ''; b.style.opacity = ''; b.style.marginTop = ''; }
+    });
+  }
+
   function expand(active) {
+    if (isMobile()) { clearExpand(); return; }
     expCards.forEach((el, j) => {
       const on = j === active;
       el.style.flex = on ? '2.5 1 0%' : '0.85 1 0%';
@@ -282,14 +320,33 @@
   }
 
   /* ================= skill card hover/focus expand (kept for keyboard users too) ================= */
-  Array.from(skillCardsWrap.children).forEach((card) => {
+  const skillCardEls = Array.from(skillCardsWrap.children);
+  skillCardEls.forEach((card) => {
     const desc = card.querySelector('.desc');
-    const showIt = () => { desc.style.maxHeight = '90px'; desc.style.opacity = '1'; desc.style.marginTop = '10px'; };
-    const hideIt = () => { desc.style.maxHeight = '0px'; desc.style.opacity = '0'; desc.style.marginTop = '0px'; };
+    const showIt = () => { if (isMobile()) return; desc.style.maxHeight = '90px'; desc.style.opacity = '1'; desc.style.marginTop = '10px'; };
+    const hideIt = () => { if (isMobile()) return; desc.style.maxHeight = '0px'; desc.style.opacity = '0'; desc.style.marginTop = '0px'; };
     card.addEventListener('mouseenter', showIt);
     card.addEventListener('mouseleave', hideIt);
     card.addEventListener('focus', showIt);
     card.addEventListener('blur', hideIt);
+  });
+  function clearSkillInline() {
+    skillCardEls.forEach((card) => {
+      const desc = card.querySelector('.desc');
+      if (desc) { desc.style.maxHeight = ''; desc.style.opacity = ''; desc.style.marginTop = ''; }
+    });
+  }
+
+  /* Re-settle both layouts whenever the viewport crosses the breakpoint
+     (rotation, window resize, desktop <-> mobile emulation). */
+  let wasMobile = isMobile();
+  if (wasMobile) { clearExpand(); clearSkillInline(); }
+  window.addEventListener('resize', () => {
+    const nowMobile = isMobile();
+    if (nowMobile === wasMobile) return;
+    wasMobile = nowMobile;
+    clearSkillInline();
+    if (nowMobile) clearExpand(); else expand(0);
   });
 
   /* ================= project detail modal ================= */

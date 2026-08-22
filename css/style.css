@@ -46,7 +46,7 @@ button { font-family: inherit; }
 .main-nav a:hover { color: #F5EFE6; }
 
 /* ---------- Hero ---------- */
-.hero { position: relative; min-height: 100vh; overflow: hidden; }
+.hero { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; --hero-anchor: clamp(230px, 43vh, 452px); }
 .hero-glow {
   position: absolute; left: 50%; top: 58%;
   width: min(1250px,135vw); height: min(1250px,135vw);
@@ -55,13 +55,13 @@ button { font-family: inherit; }
   opacity: 0.55; filter: blur(22px); pointer-events: none;
 }
 .hero-name {
-  position: absolute; left: 50%; top: 442px; transform: translate(-50%,-50%);
+  position: absolute; left: 50%; top: var(--hero-anchor); transform: translate(-50%,-50%);
   white-space: nowrap; font-family: 'Clash Display','DM Sans',sans-serif; font-weight: 700;
   font-size: min(16.5vw,268px); line-height: 0.86; letter-spacing: -0.035em; color: #FFFFFF;
   pointer-events: none; z-index: 1;
 }
 .hero-tagline {
-  position: absolute; left: 50%; top: 442px; transform: translate(-50%,-50%); z-index: 4;
+  position: absolute; left: 50%; top: var(--hero-anchor); transform: translate(-50%,-50%); z-index: 4;
   display: flex; align-items: baseline; justify-content: space-between;
   padding: 0 9% 0 13%; box-sizing: border-box;
   font-family: 'DM Sans',system-ui,sans-serif; font-weight: 500; font-size: 20px; line-height: 1;
@@ -69,7 +69,7 @@ button { font-family: inherit; }
   text-shadow: 0 0 14px rgba(255,69,0,0.85), 0 0 40px rgba(255,69,0,0.5);
 }
 .hero-portrait {
-  position: absolute; left: 50%; bottom: -3vh; height: 965px; width: 778px;
+  position: absolute; left: 50%; bottom: -3vh; height: min(94vh, 965px); width: min(778px, 96vw);
   transform: translateX(-50%); object-fit: contain; object-position: bottom;
   filter: grayscale(1) contrast(1.14) brightness(0.97) drop-shadow(0 40px 90px rgba(0,0,0,0.8));
   z-index: 2; pointer-events: none;
@@ -248,7 +248,7 @@ button { font-family: inherit; }
 .exp-card .top-row .note { font: 400 9px/1 ui-monospace,Menlo,monospace; letter-spacing: 0.2em; text-transform: uppercase; color: #6E6E6E; }
 .exp-card .body { position: relative; }
 .exp-card .meta { font: 400 10.5px/1 ui-monospace,Menlo,monospace; letter-spacing: 0.18em; text-transform: uppercase; color: #8B8B8B; }
-.exp-card h3 { margin: 12px 0 4px; font-family: 'Clash Display','DM Sans',sans-serif; font-weight: 500; font-size: clamp(22px,2.2vw,30px); line-height: 1.06; letter-spacing: -0.02em; color: #FFFFFF; overflow-wrap: break-word; }
+.exp-card h3 { margin: 12px 0 4px; font-family: 'Clash Display','DM Sans',sans-serif; font-weight: 500; font-size: clamp(20px,1.7vw,26px); line-height: 1.08; letter-spacing: -0.02em; color: #FFFFFF; overflow-wrap: break-word; }
 .exp-card .org { font-size: 14px; color: #FF4500; }
 .exp-card .bullets { overflow: hidden; max-height: 0; opacity: 0; transition: max-height .7s cubic-bezier(.2,.8,.2,1), opacity .5s, margin-top .7s; }
 .exp-card .bullets ul { margin: 0; padding-left: 17px; display: flex; flex-direction: column; gap: 9px; }
@@ -293,8 +293,162 @@ button { font-family: inherit; }
 .detail-actions a.pill.solid:hover { box-shadow: 0 10px 34px rgba(255,69,0,0.45); }
 .detail-actions .note { font-size: 12.5px; line-height: 1.5; color: #6E6E6E; }
 
-@media (max-width: 720px) {
-  .hero-name, .hero-tagline { top: 380px; }
-  .hero-portrait { height: 640px; width: 520px; }
-  .main-nav { gap: 14px; }
+/* ==========================================================================
+   RESPONSIVE SYSTEM
+   The desktop design is absolutely positioned. Below 900px that layout is
+   replaced with a straight vertical flow so every section reads identically
+   on a phone, a 14" laptop and a 27" monitor.
+   ========================================================================== */
+
+/* ---------- Laptops / small desktops (short viewports) ---------- */
+@media (max-width: 1200px) {
+  .section-title { font-size: clamp(32px, 5vw, 62px); }
+  .carousel-focus { min-width: 190px; }
+  /* Collapsed experience cards are narrow here — shrink the heading so words
+     stay whole instead of breaking mid-word. */
+  .exp-card h3 { font-size: clamp(17px, 1.7vw, 26px); }
+  .exp-card .top-row .note { font-size: 8px; letter-spacing: 0.14em; }
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1024px) {
+  .skills-stage { min-height: 0; }
+  .skill-card { width: min(210px, 30%); }
+  .skill-card:nth-of-type(4) { width: min(215px, 31%); }
+  .skill-card:nth-of-type(5) { width: min(200px, 29%); }
+  .exp-card { min-height: 380px; padding: 26px; }
+  .exp-card .top-row { left: 26px; right: 26px; top: 22px; }
+}
+
+/* ==========================================================================
+   MOBILE / SMALL TABLET — vertical flow
+   ========================================================================== */
+@media (max-width: 900px) {
+
+  /* --- Header --- */
+  .site-header { padding: 12px 5vw; gap: 10px; }
+  .brand { font-size: 15px; }
+  .main-nav { gap: 12px; }
+  .main-nav a { font-size: 9.5px; letter-spacing: 0.07em; }
+
+  /* --- Hero --- */
+  .hero { --hero-anchor: clamp(290px, 59vh, 660px); }
+  .hero-name { font-size: min(17.5vw, 104px); }
+  .hero-tagline { font-size: 10px; letter-spacing: 0.16em; padding: 0 5% 0 7%; }
+  .hero-portrait { height: min(68vh, 760px); width: min(700px, 132vw); bottom: 0; }
+  .hero-fade { height: 48vh; }
+  .hero-footer { padding: 0 5vw 52px; gap: 18px; }
+  .hero-edu .school { font-size: 15px; }
+  .hero-edu .branch { font-size: 10px; letter-spacing: 0.16em; }
+  .hero-edu .prior .school-name { font-size: 12px; }
+  .hero-edu .prior .year { font-size: 9.5px; }
+  .social-row { gap: 8px; }
+  .social-pill { padding: 8px 13px; font-size: 9.5px; letter-spacing: 0.1em; }
+  .scroll-cue { bottom: 10px; }
+
+  /* --- Shared section chrome --- */
+  .section-title { font-size: clamp(30px, 8.4vw, 44px); }
+  .section-lede { font-size: 14px; margin-top: 14px; }
+  .section-eyebrow { margin-bottom: 6px; }
+
+  /* --- Skills: absolute stage becomes a vertical stack --- */
+  .skills-section { padding: 76px 5vw 84px; }
+  .skills-stage {
+    aspect-ratio: auto; min-height: 0;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .skills-curve-svg { display: none; }
+  .skills-glow { top: 40%; width: 130%; height: 60%; }
+  .skills-hello {
+    position: static; transform: none; order: 1;
+    font-size: clamp(46px, 14vw, 92px); margin-top: 26px;
+  }
+  .skills-portrait {
+    position: static; order: 2; height: auto;
+    width: min(300px, 74vw); margin-top: 2px;
+    transform: none !important;
+  }
+  .skills-fade { display: none; }
+  .skills-hi {
+    position: static; order: 3; max-width: 100%; width: 100%;
+    flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 6px;
+  }
+  .skills-hi .im { font-size: clamp(38px, 12.5vw, 74px); }
+  .skills-hi .hire { padding-bottom: 0; font-size: 14px; }
+  #skillCards {
+    order: 4; width: 100%; margin-top: 30px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(148px, 1fr)); gap: 10px;
+  }
+  .skill-card {
+    position: static !important; width: auto !important;
+    left: auto !important; right: auto !important; top: auto !important;
+  }
+  .skill-card:hover, .skill-card:focus-within { transform: none; }
+  .skill-card .desc {
+    max-height: none !important; opacity: 1 !important; margin-top: 8px !important;
+    font-size: 12px;
+  }
+  .skill-card .title { font-size: 15px; }
+
+  /* --- Projects --- */
+  .projects-section { padding: 76px 0 84px; }
+  .carousel-viewport { height: 300px; margin-top: 34px; }
+  .project-card .frame { height: 258px; border-radius: 16px; }
+  .project-card .cap { padding: 15px 17px; }
+  .project-card .cap .name { font-size: 19px; }
+  .project-card .cap .stack { font-size: 9.5px; margin-top: 6px; }
+  .carousel-controls-wrap { margin-top: 28px; }
+  .carousel-controls { gap: 10px; padding: 14px 15px; border-radius: 24px; }
+  .carousel-btn { width: 42px; height: 42px; font-size: 18px; }
+  .carousel-sep { display: none; }
+  .carousel-focus { flex: 1 1 100%; min-width: 0; justify-content: center; padding: 0; }
+  .pill-link { padding: 12px 17px; font-size: 11px; }
+
+  /* --- Experience: side-by-side rail becomes stacked cards --- */
+  .experience-section { padding: 76px 5vw 92px; }
+  .experience-row { flex-direction: column; gap: 14px; margin-top: 34px; }
+  .exp-card {
+    flex: 1 1 auto !important;
+    min-height: 0; padding: 56px 22px 26px; border-radius: 18px;
+    box-shadow: none !important;
+  }
+  .exp-card .top-row { left: 22px; right: 22px; top: 20px; }
+  .exp-card h3 { font-size: 23px; margin: 10px 0 4px; }
+  .exp-card .bullets {
+    max-height: none !important; opacity: 1 !important; margin-top: 16px !important;
+  }
+  .exp-card .bullets li { font-size: 13px; }
+
+  /* --- Project detail modal --- */
+  .detail-overlay { padding: 3vh 3vw 7vh; }
+  .detail-modal { border-radius: 18px; }
+  .detail-body { gap: 28px; }
+  .detail-cols { gap: 22px; }
+  .detail-body .overview { font-size: 15px; }
+  .detail-actions a.pill { padding: 12px 18px; }
+}
+
+/* ---------- Small phones ---------- */
+@media (max-width: 420px) {
+  .brand { font-size: 13.5px; }
+  .main-nav { gap: 9px; }
+  .main-nav a { font-size: 8.5px; letter-spacing: 0.03em; }
+  .hero-tagline { font-size: 9px; letter-spacing: 0.1em; }
+  .hero-footer { padding: 0 5vw 46px; }
+  .social-pill { padding: 7px 11px; font-size: 9px; }
+  #skillCards { grid-template-columns: 1fr; }
+  .carousel-viewport { height: 272px; }
+  .project-card .frame { height: 232px; }
+}
+
+/* ---------- Very short landscape screens ---------- */
+@media (max-height: 620px) and (min-width: 901px) {
+  .hero { --hero-anchor: 40vh; }
+  .hero-portrait { height: 88vh; }
+  .hero-footer { padding-bottom: 40px; }
+}
+
+/* Balanced 3+2 skill grid on tablet-width stacked layouts */
+@media (min-width: 620px) and (max-width: 900px) {
+  #skillCards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
