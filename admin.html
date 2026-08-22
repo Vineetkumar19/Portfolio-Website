@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin — Vineet Das Portfolio</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<div id="loginScreen" class="login-wrap">
+  <h1>Admin sign-in</h1>
+  <p class="hint">Content editor for the portfolio. Not linked from the public site.</p>
+  <div class="field">
+    <label for="pwInput">Password</label>
+    <input type="password" id="pwInput" autocomplete="current-password">
+  </div>
+  <button id="loginBtn">Sign in</button>
+  <div id="loginError" style="color:#FF8C6E;font-size:13px;display:none;">Incorrect password.</div>
+</div>
+
+<div id="adminScreen" style="display:none;">
+  <div class="admin-topbar">
+    <h1>Portfolio Admin</h1>
+    <div class="links">
+      <a href="index.html" target="_blank" rel="noopener">View live site →</a>
+      <a href="#" id="logoutBtn">Log out</a>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="projects">Projects</button>
+    <button class="tab-btn" data-tab="experience">Experience</button>
+    <button class="tab-btn" data-tab="skills">Skills</button>
+    <button class="tab-btn" data-tab="settings">Settings</button>
+  </div>
+
+  <!-- PROJECTS -->
+  <div class="tab-panel active" id="tab-projects">
+    <div class="panel">
+      <h2>Existing projects</h2>
+      <div id="projectList"></div>
+    </div>
+    <div class="panel">
+      <h2>Add a project</h2>
+      <form id="projectForm">
+        <div class="field-row">
+          <div class="field"><label>Name</label><input type="text" id="p_name" required></div>
+          <div class="field"><label>Image path or URL</label><input type="text" id="p_img" placeholder="assets/proj-example.webp" required></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>Code link</label><input type="url" id="p_code"></div>
+          <div class="field"><label>Live link</label><input type="url" id="p_live"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>Stack (short, comma-separated — shown on the card)</label><input type="text" id="p_stack" placeholder="React, Spring Boot, MySQL"></div>
+          <div class="field"><label>Full stack (comma-separated — shown in detail view)</label><input type="text" id="p_fullstack" placeholder="React, Vite, Java, Spring Boot, MySQL"></div>
+        </div>
+        <div class="field"><label>Overview</label><textarea id="p_overview"></textarea></div>
+        <div class="field-row">
+          <div class="field"><label>The problem</label><textarea id="p_problem"></textarea></div>
+          <div class="field"><label>Architecture</label><textarea id="p_architecture"></textarea></div>
+        </div>
+        <div class="field"><label>Features (one per line)</label><textarea id="p_features"></textarea></div>
+        <div class="field"><label>What I owned</label><textarea id="p_responsibilities"></textarea></div>
+        <div class="field"><label>Note (small print under the buttons)</label><input type="text" id="p_note"></div>
+        <button type="submit">Add project</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <div class="tab-panel" id="tab-experience">
+    <div class="panel">
+      <h2>Existing experience entries</h2>
+      <div id="experienceList"></div>
+    </div>
+    <div class="panel">
+      <h2>Add an experience entry</h2>
+      <form id="experienceForm">
+        <div class="field-row">
+          <div class="field"><label>Role</label><input type="text" id="e_role" required></div>
+          <div class="field"><label>Organization</label><input type="text" id="e_org" required></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>Meta (e.g. "Full-time" or a date range)</label><input type="text" id="e_meta"></div>
+          <div class="field"><label>Image note (small label, top-right of card)</label><input type="text" id="e_imagenote"></div>
+        </div>
+        <div class="field"><label>Bullet points (one per line)</label><textarea id="e_points"></textarea></div>
+        <button type="submit">Add experience</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <div class="tab-panel" id="tab-skills">
+    <div class="panel">
+      <h2>Skill capsules</h2>
+      <p class="hint" style="color:#8B8B8B;font-size:13px;margin-top:-8px;">Fixed at 5 slots to match the hero layout — edit the text of each below.</p>
+      <div id="skillList"></div>
+      <button id="saveSkillsBtn">Save skills</button>
+    </div>
+  </div>
+
+  <!-- SETTINGS -->
+  <div class="tab-panel" id="tab-settings">
+    <div class="panel">
+      <h2>Change admin password</h2>
+      <div class="field"><label>New password</label><input type="text" id="newPassword"></div>
+      <button id="savePasswordBtn">Save password</button>
+    </div>
+    <div class="panel">
+      <h2>Reset content</h2>
+      <p class="hint" style="color:#8B8B8B;font-size:13px;">Discards every edit made through this admin panel and restores the original design content. This only affects this browser.</p>
+      <button class="danger" id="resetBtn">Reset to original content</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/data.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

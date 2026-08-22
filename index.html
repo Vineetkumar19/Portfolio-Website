@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vineet Das — Software Engineer</title>
+<meta name="description" content="Vineet Das — Software Engineer. Java, Spring Boot, React and MySQL projects, experience and skills.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f%5B%5D=clash-display@400,500,600,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="root" id="root">
+
+  <header class="site-header">
+    <a href="#home" class="brand">Vineet Das</a>
+    <nav class="main-nav" id="mainNav">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#projects" data-nav="projects">Projects</a>
+      <a href="#skills" data-nav="skills">Skills</a>
+      <a href="#experience" data-nav="experience">Experience</a>
+    </nav>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="hero-glow" id="heroGlow" data-glow></div>
+    <div class="hero-name" id="heroName">VINEET DAS</div>
+    <div class="hero-tagline" id="heroTagline"><span>SOFTWARE</span><span>ENGINEER</span></div>
+    <img id="heroPortrait" class="hero-portrait" src="assets/portrait-hero.webp" alt="Portrait of Vineet Das">
+    <div class="hero-fade"></div>
+
+    <div class="hero-footer">
+      <div class="hero-edu">
+        <div class="school">Delhi Technological University, Delhi</div>
+        <div class="branch">Computer Science Engineering</div>
+        <div class="prior">
+          <div class="school-name">Kendriya Vidyalaya Sangathan — Ambernath, Maharashtra</div>
+          <div class="year">Class X — 2019—2020</div>
+          <div class="year">Class XII — 2021—2022</div>
+        </div>
+      </div>
+      <div class="social-row">
+        <a class="social-pill" href="https://github.com/Vineetkumar19" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="social-pill" href="https://www.linkedin.com/in/vineet-kumar-das-167910256/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="social-pill accent" href="mailto:vineetkd132@gmail.com" title="vineetkd132@gmail.com">Gmail</a>
+        <a class="social-pill" href="https://www.instagram.com/vineet_2919/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+    </div>
+
+    <div class="scroll-cue">
+      <div class="label">Scroll</div>
+      <div class="line"></div>
+    </div>
+  </section>
+
+  <section id="skills" class="skills-section">
+    <div class="section-eyebrow"><span class="tag">02 — Skills</span><span class="rule"></span></div>
+
+    <div class="skills-stage">
+      <div class="skills-glow" data-glow></div>
+
+      <svg class="skills-curve-svg" viewBox="0 0 1000 800" preserveAspectRatio="none" aria-hidden="true">
+        <path id="curve1" pathLength="1" d="M 74 596 C 58 246 300 58 520 76 C 782 98 944 262 906 566" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="1.6" style="stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.9s cubic-bezier(.3,.7,.3,1);"></path>
+        <path id="curve2" pathLength="1" d="M 352 676 C 262 706 214 742 202 786" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="1.6" style="stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s cubic-bezier(.3,.7,.3,1) .9s;"></path>
+        <polygon points="200,798 191,772 210,777" fill="rgba(255,255,255,0.4)"></polygon>
+      </svg>
+
+      <div class="skills-hello">Hello</div>
+
+      <img id="skillsPortrait" class="skills-portrait" src="assets/portrait-skills.webp" alt="Vineet Das, side portrait" loading="lazy">
+
+      <div class="skills-fade"></div>
+
+      <div class="skills-hi">
+        <div class="im">I'm<br><span>Vineet</span></div>
+        <a class="hire" href="mailto:vineetkd132@gmail.com">Hire me for better performance.<span class="arrow">→</span></a>
+      </div>
+
+      <div id="skillCards"></div>
+    </div>
+  </section>
+
+  <section id="projects" class="projects-section">
+    <div class="section-inner">
+      <div class="section-eyebrow"><span class="tag">03 — Projects</span><span class="rule"></span></div>
+      <h2 class="section-title">Things I built<br>end to end.</h2>
+      <p class="section-lede">Move the cursor left or right to travel the rail, drag it, or use the arrow keys. The centre project is the live one.</p>
+    </div>
+
+    <div class="carousel-viewport" id="carouselViewport">
+      <div class="carousel-track" id="carouselTrack"></div>
+    </div>
+
+    <div class="carousel-controls-wrap">
+      <div class="carousel-controls">
+        <button class="carousel-btn" id="btnPrev" aria-label="Previous project">‹</button>
+        <button class="carousel-btn" id="btnNext" aria-label="Next project">›</button>
+        <div class="carousel-focus">
+          <img id="focusThumb" alt="">
+          <div class="meta">
+            <div class="name" id="focusName"></div>
+            <div class="stack" id="focusStack"></div>
+          </div>
+        </div>
+        <span class="carousel-sep"></span>
+        <a class="pill-link" id="focusCode" target="_blank" rel="noopener noreferrer">View Code</a>
+        <a class="pill-link accent" id="focusLive" target="_blank" rel="noopener noreferrer">View Live</a>
+        <button class="pill-link" id="btnAbout">About the Project</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="experience-section">
+    <div class="section-inner">
+      <div class="section-eyebrow"><span class="tag">04 — Experience</span><span class="rule"></span></div>
+      <h2 class="section-title">Where I've worked<br>and led.</h2>
+      <div class="experience-row" id="experienceRow"></div>
+    </div>
+  </section>
+
+  <div class="detail-overlay" id="detailOverlay" hidden>
+    <div class="detail-modal" id="detailModal">
+      <button class="detail-close" id="detailClose" aria-label="Close">✕</button>
+      <div class="detail-hero">
+        <img id="detailImg" alt="">
+        <div class="shade"></div>
+        <div class="cap">
+          <div class="num" id="detailNum"></div>
+          <h3 id="detailName"></h3>
+        </div>
+      </div>
+      <div class="detail-body">
+        <p class="overview" id="detailOverview"></p>
+        <div class="detail-cols">
+          <div class="col"><div class="detail-label">The problem</div><p id="detailProblem"></p></div>
+          <div class="col"><div class="detail-label">Architecture</div><p id="detailArchitecture"></p></div>
+        </div>
+        <div class="detail-block">
+          <div class="detail-label">Features</div>
+          <ul id="detailFeatures"></ul>
+        </div>
+        <div class="detail-block tight">
+          <div class="detail-label">What I owned</div>
+          <p id="detailResponsibilities"></p>
+        </div>
+        <div class="detail-block">
+          <div class="detail-label">Stack</div>
+          <div class="stack-chips" id="detailStack"></div>
+        </div>
+        <div class="detail-actions">
+          <a class="pill" id="detailCode" target="_blank" rel="noopener noreferrer">View Code</a>
+          <a class="pill solid" id="detailLive" target="_blank" rel="noopener noreferrer">View Live</a>
+          <span class="note" id="detailNote"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
