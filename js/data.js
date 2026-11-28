@@ -8,7 +8,6 @@
 
 const STORE_KEY = 'vdp_content_v2';
 const PASS_KEY = 'vdp_admin_pass_v2';
-const DEFAULT_PASSWORD = 'CHANGE_ME';
 
 const DEFAULT_DATA = {
   projects: [
@@ -142,8 +141,10 @@ function resetData() {
   localStorage.removeItem(STORE_KEY);
 }
 
+// No password is stored in the code. The first password typed on /admin in a
+// browser becomes that browser's admin password (see README).
 function getAdminPassword() {
-  return localStorage.getItem(PASS_KEY) || DEFAULT_PASSWORD;
+  return localStorage.getItem(PASS_KEY);
 }
 
 function setAdminPassword(pw) {

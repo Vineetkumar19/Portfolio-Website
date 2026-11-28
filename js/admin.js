@@ -38,11 +38,21 @@
   $('pwInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') doLogin(); });
   function doLogin() {
     const val = $('pwInput').value;
+    if (!getAdminPassword()) {
+      // First visit in this browser: the typed password becomes the admin password.
+      if (val.length < 8) {
+        $('loginError').textContent = 'First sign-in: choose a password of at least 8 characters.';
+        $('loginError').style.display = 'block';
+        return;
+      }
+      setAdminPassword(val);
+    }
     if (val === getAdminPassword()) {
       setLoggedIn();
       $('loginError').style.display = 'none';
       enterAdmin();
     } else {
+      $('loginError').textContent = 'Incorrect password.';
       $('loginError').style.display = 'block';
     }
   }

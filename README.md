@@ -41,7 +41,7 @@ Go to `/admin.html` on the deployed site (it is not linked from the public
 site or search-indexed — `noindex` is set, but the URL itself is not secret,
 so don't publicize it).
 
-**Default password:** `CHANGE_ME`
+**Admin password:** none is stored in the code. The first password you type on `/admin` (8+ characters) becomes the admin password for that browser; change it later in the admin settings.
 
 Change it immediately after your first login, from the *Settings* tab.
 
